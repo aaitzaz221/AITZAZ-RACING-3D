@@ -1,53 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#07111c">
-<title>AITZAZ RACING 3D</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#07111f">
+  <title>AITZAZ RACING 3D</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="rotate"><div class="rotate-symbol">↻</div><h2>ROTATE YOUR DEVICE</h2><p>AITZAZ RACING 3D is designed for landscape play.</p></div>
-<div id="menu" class="screen">
-  <div class="brand">AITZAZ <span>RACING 3D</span></div>
-  <div class="hero">
-    <div class="tag">AITZAZ GAMES STUDIO PRESENTS</div>
-    <h1>FEEL THE<br><em>ADRENALINE.</em></h1>
-    <p>HIGHWAY RACING EXPERIENCE</p>
-    <div class="features"><span>FULL 3D WORLD</span><span>TRAFFIC RACING</span><span>NITRO BOOST</span></div>
-    <button id="play" class="main-btn">START RACING <b>➜</b></button>
-    <small class="credit">MOBILE + DESKTOP &nbsp; • &nbsp; LANDSCAPE MODE</small>
-  </div>
-  <div class="hero-car"><div class="car-shape"></div><div class="car-light"></div></div>
-</div>
-<div id="game" class="hidden">
-  <div id="world"></div>
-  <header class="hud">
-    <div class="logo">AITZAZ <b>RACING 3D</b></div>
-    <div class="readouts">
-      <div><small>SPEED</small><strong id="speed">000</strong><i>KM/H</i></div>
-      <div><small>DISTANCE</small><strong id="distance">0.0</strong><i>KM</i></div>
-      <div><small>CAR CONDITION</small><strong id="condition">100</strong><i>%</i></div>
+  <div id="rotateNotice"><div class="phone-icon">▰</div><h2>Rotate your phone</h2><p>Play AITZAZ RACING 3D in landscape mode.</p></div>
+  <main id="gameShell">
+    <div id="gameCanvas"></div>
+    <div id="menu" class="screen">
+      <div class="brand">AITZAZ <span>RACING 3D</span></div>
+      <p class="tagline">HIGHWAY • OPEN ROAD • 3D RACING</p>
+      <div class="menuPanel">
+        <label for="carChoice">SELECT YOUR CAR</label>
+        <select id="carChoice"><option value="0">SCORCH GT</option><option value="1">VOLT RS</option><option value="2">NIGHTFALL X</option></select>
+        <label for="worldChoice">SELECT ENVIRONMENT</label>
+        <select id="worldChoice"><option value="day">DAYLIGHT</option><option value="sunset">SUNSET</option><option value="night">NIGHT</option></select>
+        <button id="startBtn" class="primary">START RACE</button>
+        <p class="small">Mobile landscape • Touch controls • Desktop keyboard</p>
+      </div>
     </div>
-    <button id="pause" class="pause">Ⅱ</button>
-  </header>
-  <div class="objective">HIGHWAY RUN <span>•</span> OVERTAKE TRAFFIC</div>
-  <div class="controls">
-    <div class="steering">
-      <button id="left" aria-label="Steer left">◀</button>
-      <button id="right" aria-label="Steer right">▶</button>
+    <div id="hud" class="hidden">
+      <div class="hudTop">
+        <div class="hudBox"><small>SPEED</small><strong><span id="speed">0</span><small> KM/H</small></strong></div>
+        <div class="hudBox"><small>DISTANCE</small><strong><span id="distance">0.0</span><small> KM</small></strong></div>
+        <div class="hudBox"><small>CAR CONDITION</small><strong><span id="condition">100</span><small>%</small></strong></div>
+        <button id="pauseBtn" class="pause">Ⅱ</button>
+      </div>
+      <div class="mission" id="mission">MISSION: DRIVE 2 KM</div>
+      <div class="controls">
+        <div class="steer">
+          <button id="leftBtn" aria-label="Steer left">◀</button>
+          <button id="rightBtn" aria-label="Steer right">▶</button>
+        </div>
+        <div class="pedals">
+          <button id="brakeBtn">BRAKE</button>
+          <button id="nitroBtn">NITRO</button>
+          <button id="gasBtn" class="gas">ACCELERATE</button>
+        </div>
+      </div>
     </div>
-    <div class="pedals">
-      <button id="brake" class="brake">BRAKE</button>
-      <button id="nitro" class="nitro">N₂O<small>NITRO</small></button>
-      <button id="accelerate" class="accelerate">ACCEL<small>HOLD</small></button>
+    <div id="pauseScreen" class="screen hidden">
+      <div class="menuPanel"><h2>PAUSED</h2><button id="resumeBtn" class="primary">RESUME</button><button id="restartBtn">RESTART</button><button id="homeBtn">MAIN MENU</button></div>
     </div>
-  </div>
-  <div id="pauseLayer" class="overlay hidden"><div class="panel"><small>RACE PAUSED</small><h2>TAKE A BREATHER.</h2><button id="resume" class="main-btn">RESUME</button><button id="restart" class="alt-btn">RESTART RACE</button><button id="home" class="alt-btn">MAIN MENU</button></div></div>
-  <div id="damage" class="damage"></div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="game.js"></script>
+    <div id="resultScreen" class="screen hidden">
+      <div class="menuPanel"><h2>RACE COMPLETE</h2><p id="resultText">Great driving!</p><button id="againBtn" class="primary">RACE AGAIN</button><button id="resultHomeBtn">MAIN MENU</button></div>
+    </div>
+    <div id="errorBox" class="hidden"></div>
+  </main>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
