@@ -1,82 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="AITZAZ RACING 3D — Open World and Highway Racing by Aitzaz Ahmad.">
-  <title>AITZAZ RACING 3D | Aitzaz Games Studio</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07111c">
+<title>AITZAZ RACING 3D</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="game-container"></div>
-
-  <div id="hud" class="hidden">
-    <header class="topbar">
-      <div class="brand">AITZAZ <span>RACING 3D</span><small id="mode-label">HIGHWAY RACING</small></div>
-      <div class="readouts">
-        <div class="speed"><strong id="speed">0</strong><small>KM/H</small></div>
-        <div class="mini-stat">DISTANCE<strong id="distance">0 m</strong></div>
-        <div class="mini-stat">SCORE<strong id="score">0</strong></div>
-      </div>
-    </header>
-
-    <div class="status-panel">
-      <div class="status-head"><span>VEHICLE CONDITION</span><strong id="condition">100%</strong></div>
-      <div class="health-track"><div id="health-fill"></div></div>
-      <div id="damage-message">Vehicle systems normal</div>
-    </div>
-
-    <div class="bottom-controls">
-      <div class="steering">
-        <button id="leftBtn" aria-label="Steer left">◀</button>
-        <button id="rightBtn" aria-label="Steer right">▶</button>
-      </div>
-      <div class="pedals">
-        <button id="brakeBtn" class="brake">BRAKE</button>
-        <button id="nitroBtn" class="nitro">NITRO</button>
-        <button id="gasBtn" class="gas">GAS</button>
-      </div>
-    </div>
-    <button id="pauseBtn" class="pause">Ⅱ</button>
+<div id="rotate"><div class="rotate-symbol">↻</div><h2>ROTATE YOUR DEVICE</h2><p>AITZAZ RACING 3D is designed for landscape play.</p></div>
+<div id="menu" class="screen">
+  <div class="brand">AITZAZ <span>RACING 3D</span></div>
+  <div class="hero">
+    <div class="tag">AITZAZ GAMES STUDIO PRESENTS</div>
+    <h1>FEEL THE<br><em>ADRENALINE.</em></h1>
+    <p>HIGHWAY RACING EXPERIENCE</p>
+    <div class="features"><span>FULL 3D WORLD</span><span>TRAFFIC RACING</span><span>NITRO BOOST</span></div>
+    <button id="play" class="main-btn">START RACING <b>➜</b></button>
+    <small class="credit">MOBILE + DESKTOP &nbsp; • &nbsp; LANDSCAPE MODE</small>
   </div>
-
-  <section id="start-screen" class="screen">
-    <div class="menu-panel">
-      <div class="studio">AITZAZ GAMES STUDIO PRESENTS</div>
-      <h1>AITZAZ<br><span>RACING 3D</span></h1>
-      <p class="tagline">Drive beyond limits.</p>
-      <div class="mode-title">SELECT YOUR WORLD</div>
-      <div class="mode-grid">
-        <button class="mode-card selected" data-mode="highway"><b>HIGHWAY</b><small>Traffic • Overtake • Survive</small></button>
-        <button class="mode-card" data-mode="open"><b>OPEN WORLD</b><small>Free drive • City roads • Explore</small></button>
-      </div>
-      <button id="startBtn" class="main-btn">START ENGINE</button>
-      <div class="credits">Developed by Aitzaz Ahmad · WASD / Arrow Keys · Touch controls</div>
+  <div class="hero-car"><div class="car-shape"></div><div class="car-light"></div></div>
+</div>
+<div id="game" class="hidden">
+  <div id="world"></div>
+  <header class="hud">
+    <div class="logo">AITZAZ <b>RACING 3D</b></div>
+    <div class="readouts">
+      <div><small>SPEED</small><strong id="speed">000</strong><i>KM/H</i></div>
+      <div><small>DISTANCE</small><strong id="distance">0.0</strong><i>KM</i></div>
+      <div><small>CAR CONDITION</small><strong id="condition">100</strong><i>%</i></div>
     </div>
-  </section>
-
-  <section id="pause-screen" class="screen hidden">
-    <div class="menu-panel compact">
-      <div class="studio">RACE PAUSED</div>
-      <h2>TAKE A <span>BREATH</span></h2>
-      <button id="resumeBtn" class="main-btn">RESUME</button>
-      <button id="menuBtn" class="secondary-btn">MAIN MENU</button>
+    <button id="pause" class="pause">Ⅱ</button>
+  </header>
+  <div class="objective">HIGHWAY RUN <span>•</span> OVERTAKE TRAFFIC</div>
+  <div class="controls">
+    <div class="steering">
+      <button id="left" aria-label="Steer left">◀</button>
+      <button id="right" aria-label="Steer right">▶</button>
     </div>
-  </section>
-
-  <section id="game-over" class="screen hidden">
-    <div class="menu-panel compact">
-      <div class="studio">RUN COMPLETE</div>
-      <h2>VEHICLE <span>DISABLED</span></h2>
-      <p id="final-score">Score: 0</p>
-      <p id="final-distance">Distance: 0 m</p>
-      <button id="restartBtn" class="main-btn">DRIVE AGAIN</button>
-      <button id="homeBtn" class="secondary-btn">MAIN MENU</button>
+    <div class="pedals">
+      <button id="brake" class="brake">BRAKE</button>
+      <button id="nitro" class="nitro">N₂O<small>NITRO</small></button>
+      <button id="accelerate" class="accelerate">ACCEL<small>HOLD</small></button>
     </div>
-  </section>
-
-  <div id="toast" class="toast"></div>
-  <script type="module" src="game.js"></script>
+  </div>
+  <div id="pauseLayer" class="overlay hidden"><div class="panel"><small>RACE PAUSED</small><h2>TAKE A BREATHER.</h2><button id="resume" class="main-btn">RESUME</button><button id="restart" class="alt-btn">RESTART RACE</button><button id="home" class="alt-btn">MAIN MENU</button></div></div>
+  <div id="damage" class="damage"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
