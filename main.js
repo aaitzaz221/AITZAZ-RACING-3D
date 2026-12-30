@@ -1,105 +1,15 @@
 import * as THREE from 'three';
 import './styles.css';
-import {Controls} from './controls.js';
-import {Vehicle} from './vehicle.js';
-import {Environment} from './environment.js';
-import {Traffic} from './traffic.js';
-import {ChaseCamera} from './camera.js';
-import {HUD} from './hud.js';
-
-const canvas=document.querySelector('#game-canvas');
-const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;
-const quality=isMobile?'mobile':'desktop';
-const renderer=new THREE.WebGLRenderer({
-  canvas,antialias:!isMobile,alpha:false,powerPreference:'low-power',
-  stencil:false,depth:true,preserveDrawingBuffer:false
-});
-renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1:1.35));
-renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=!isMobile;
-renderer.shadowMap.type=THREE.BasicShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.08;
-
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x87b9d5);
-scene.fog=new THREE.Fog(0x87b9d5,75,260);
-const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.2,650);
-const controls=new Controls(),hud=new HUD();
-let vehicle,environment,traffic,chase,active=false,paused=false,mode='HIGHWAY',toastTimer;
+import {Controls} from './controls.js';import {Vehicle} from './vehicle.js';import {Environment} from './environment.js';import {Traffic} from './traffic.js';import {ChaseCamera} from './camera.js';import {HUD} from './hud.js';
+const canvas=document.querySelector('#game-canvas');const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:'low-power',stencil:false});renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1:1.4));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,700);const controls=new Controls(),hud=new HUD();let vehicle,traffic,chase,active=false,paused=false,mode='HIGHWAY';
 const menu=document.querySelector('#menu'),pauseScreen=document.querySelector('#pause'),hudEl=document.querySelector('#hud');
-function toast(t){
-  const el=document.querySelector('#toast');el.textContent=t;el.classList.remove('hidden');
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),1500);
-}
-function disposeWorld(){
-  // Dispose old world geometry/materials before rebuilding to avoid GPU memory growth.
-  const geometries=new Set(),materials=new Set();
-  scene.traverse(o=>{
-    if(o.geometry)geometries.add(o.geometry);
-    if(o.material){for(const m of (Array.isArray(o.material)?o.material:[o.material]))materials.add(m);}
-  });
-  while(scene.children.length)scene.remove(scene.children[0]);
-  geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());
-}
-function setupWorld(){
-  disposeWorld();
-  scene.background=new THREE.Color(0x87b9d5);
-  scene.fog=new THREE.Fog(0x87b9d5,75,260);
-  environment=new Environment(scene,mode,quality);
-  vehicle=new Vehicle(scene);
-  traffic=new Traffic(scene,isMobile?4:9);
-  chase=new ChaseCamera(camera);
-  camera.position.set(0,5,10);camera.lookAt(0,0,0);
-}
-function start(){
-  setupWorld();active=true;paused=false;
-  menu.classList.add('hidden');pauseScreen.classList.add('hidden');hudEl.classList.remove('hidden');
-  document.querySelector('#hud-mode').textContent=mode;
-  controls.clear();toast(isMobile?'MOBILE PERFORMANCE MODE':'ENGINE STARTED');
-}
-function pause(){if(!active)return;paused=true;pauseScreen.classList.remove('hidden');}
-function resume(){paused=false;pauseScreen.classList.add('hidden');lastFrame=performance.now();}
-document.querySelector('#start-btn').addEventListener('click',start);
-document.querySelector('#pause-btn').addEventListener('click',pause);
-document.querySelector('#resume-btn').addEventListener('click',resume);
-document.querySelector('#restart-btn').addEventListener('click',start);
-document.querySelector('#menu-btn').addEventListener('click',()=>{
-  active=false;paused=false;pauseScreen.classList.add('hidden');hudEl.classList.add('hidden');menu.classList.remove('hidden');
-});
-document.querySelector('#mode-btn').addEventListener('click',()=>{
-  mode=mode==='HIGHWAY'?'OPEN WORLD':mode==='OPEN WORLD'?'CITY':'HIGHWAY';
-  document.querySelector('#mode-label').textContent=mode;
-});
-window.addEventListener('keydown',e=>{
-  if(e.code==='Escape'){if(paused)resume();else pause();}
-  if(e.code==='KeyC'&&active)toast('CHASE CAMERA ACTIVE');
-});
-function resize(){
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1:1.35));
-}
-window.addEventListener('resize',resize);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&!paused)pause();});
-
-// Mobile is capped at 30 rendered frames/sec for steadier thermal and battery behaviour.
-// Desktop follows the display refresh rate.
-let lastFrame=performance.now(),lastRender=0;
-function frame(now){
-  requestAnimationFrame(frame);
-  const frameInterval=isMobile?1000/30:0;
-  if(frameInterval&&now-lastRender<frameInterval)return;
-  lastRender=now;
-  const dt=Math.min((now-lastFrame)/1000,.04);lastFrame=now;
-  if(active&&!paused&&vehicle){
-    vehicle.update(dt,controls,8);
-    traffic.update(dt,vehicle);
-    chase.update(dt,vehicle);
-    hud.update(vehicle);
-  }
-  renderer.render(scene,camera);
-}
-setupWorld();
-requestAnimationFrame(frame);
+function buildWorld(){for(const o of [...scene.children]){scene.remove(o);if(o.geometry)o.geometry.dispose();}new Environment(scene,mode,mobile);vehicle=new Vehicle(scene);traffic=new Traffic(scene,mobile?3:7);chase=new ChaseCamera(camera);camera.position.set(0,5,12);}
+function start(){buildWorld();active=true;paused=false;controls.clear();menu.classList.add('hidden');pauseScreen.classList.add('hidden');hudEl.classList.remove('hidden');document.querySelector('#hud-mode').textContent=mode;}
+function pause(){if(active){paused=true;pauseScreen.classList.remove('hidden');}}
+function resume(){paused=false;pauseScreen.classList.add('hidden');last=performance.now();}
+document.querySelector('#start-btn').onclick=start;document.querySelector('#pause-btn').onclick=pause;document.querySelector('#resume-btn').onclick=resume;document.querySelector('#restart-btn').onclick=start;document.querySelector('#menu-btn').onclick=()=>{active=false;paused=false;hudEl.classList.add('hidden');pauseScreen.classList.add('hidden');menu.classList.remove('hidden');};document.querySelector('#mode-btn').onclick=()=>{mode=mode==='HIGHWAY'?'OPEN WORLD':'HIGHWAY';document.querySelector('#mode-label').textContent=mode;};addEventListener('keydown',e=>{if(e.code==='Escape'){paused?resume():pause();}});
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1:1.4));}addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+let last=performance.now(),lastRender=0;function frame(now){requestAnimationFrame(frame);if(mobile&&now-lastRender<1000/30)return;lastRender=now;const dt=Math.min((now-last)/1000,.04);last=now;if(active&&!paused&&vehicle){vehicle.update(dt,controls);traffic.update(dt,vehicle);chase.update(dt,vehicle);hud.update(vehicle);}renderer.render(scene,camera);}buildWorld();requestAnimationFrame(frame);
+let deferredPrompt;const installBtn=document.querySelector('#install-btn');addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.classList.remove('hidden');});installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.classList.add('hidden');};if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('SW registration failed',err)));}

@@ -1,44 +1,26 @@
-# AITZAZ RACING 3D — Mobile Optimized Build
+# AITZAZ RACING 3D — complete replacement package
 
-A browser-based real-time 3D driving foundation built with Three.js and Vite.
+A lightweight Three.js + Vite browser racing foundation with touch controls and an installable PWA shell.
 
-## Target device profile
-The mobile profile is designed to reduce GPU load on entry-level Android devices:
-- 30 FPS render cap on touch/mobile devices
-- Render pixel ratio capped at 1.0 on mobile
-- Real-time shadows and antialiasing disabled on mobile
-- Instanced roadside trees, rocks, lane markings and roadside posts
-- Four traffic vehicles on mobile
-- Reduced environment density and fog distance
-- Old scene resources disposed when changing/restarting the world
-
-These are optimization choices, not a guarantee of perfectly smooth performance on every phone. Actual results depend on browser, heat, available memory and background apps.
-
-## Requirements
-- Node.js 18 or newer
-- A modern browser with WebGL support
-
-## Run locally
-```bash
-npm install
-npm run dev -- --host 0.0.0.0
-```
-Open the local URL printed by Vite.
-
-## Controls
-- W / Arrow Up: accelerate
-- S / Arrow Down: brake / reverse
-- A,D / Arrow Left,Right: steer
-- Space: handbrake / drift
-- Shift: nitro
-- Escape: pause / resume
-- Touch buttons: use the on-screen landscape controls
-
-## Android testing
-Open the Vite LAN URL on the phone while both devices are on the same Wi-Fi, or deploy the built project to GitHub Pages. Rotate the phone to landscape and use Chrome. Close other apps before testing.
+## Important: replace the repository contents
+Upload the contents of this folder to the ROOT of `aaitzaz221/AITZAZ-RACING-3D`, replacing files with the same names. Also upload the hidden `.github/workflows/deploy.yml` path. Do not upload the outer ZIP folder itself.
 
 ## GitHub Pages
-Run `npm run build` and publish the `dist` folder. `vite.config.js` uses a relative base path so it can be deployed from a repository subpath.
+The included GitHub Actions workflow runs `npm install`, `npm run build`, then deploys the generated `dist` folder. In GitHub: Settings → Pages → Build and deployment → Source → **GitHub Actions**.
 
-## Current scope
-This is a playable 3D driving foundation, not a finished AAA title. Advanced authored GLB car assets, a true minimap, robust AI lane logic, audio, progressive damage, objectives and full garage customization remain future development stages.
+## Local development
+Requires Node.js 18+.
+
+```bash
+npm install
+npm run dev
+```
+
+## Controls
+Touch buttons: left/right, GO, BRAKE, DRIFT, N₂O. Keyboard: arrows/WASD, Space for drift, Shift for nitro, Escape to pause.
+
+## Install as app
+After deployment, open the Pages URL in Android Chrome. Use the browser menu → **Install app** or **Add to Home screen** when offered. PWA install support varies by browser. The service worker caches the app shell and same-origin files after they have loaded once; the first visit requires internet.
+
+## Performance note
+This is an optimized starter game, not a finished AAA game. It uses procedural 3D geometry, a simple road and traffic loop, and a mobile 30 FPS cap. It has not been benchmarked on every phone; actual performance varies by device, browser and temperature.

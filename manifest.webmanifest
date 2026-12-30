@@ -1,0 +1,13 @@
+{
+  "id":"./",
+  "name":"AITZAZ RACING 3D",
+  "short_name":"AITZAZ RACING",
+  "description":"Mobile-friendly 3D highway driving game",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"landscape",
+  "background_color":"#07111d",
+  "theme_color":"#07111d",
+  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,65 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#070b12">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111d" />
+  <meta name="description" content="AITZAZ RACING 3D — mobile-friendly 3D highway driving game." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <title>AITZAZ RACING 3D</title>
 </head>
 <body>
-  <div id="game-root">
-    <canvas id="game-canvas"></canvas>
-
+  <main id="game-root">
+    <canvas id="game-canvas" aria-label="3D racing game"></canvas>
     <section id="menu" class="screen">
       <div class="brand">AITZAZ <span>RACING 3D</span></div>
-      <p class="eyebrow">OPEN ROAD • HIGHWAY • DRIFT</p>
+      <p class="eyebrow">OPEN ROAD · HIGHWAY · DRIFT</p>
       <h1>OWN THE<br><em>ROAD.</em></h1>
-      <p class="intro">A real-time 3D driving experience. Choose a route and hit the highway.</p>
+      <p class="intro">A 3D driving experience. Choose your route and hit the highway.</p>
       <div class="menu-actions">
-        <button id="start-btn" class="primary">START DRIVING <b>↗</b></button>
+        <button id="start-btn" class="primary">START DRIVING ↗</button>
         <button id="mode-btn" class="secondary">MODE: <span id="mode-label">HIGHWAY</span></button>
+        <button id="install-btn" class="secondary hidden">INSTALL APP</button>
       </div>
-      <div class="menu-foot"><span>BUILT FOR THE OPEN ROAD</span><span>v1.0 • WEB 3D</span></div>
+      <p class="hint">Best played in landscape mode.</p>
+      <div class="menu-foot"><span>BUILT FOR THE OPEN ROAD</span><span>V2.0 · WEB 3D</span></div>
     </section>
-
     <section id="pause" class="screen hidden">
-      <div class="brand">AITZAZ <span>RACING 3D</span></div>
-      <h2>PAUSED</h2>
-      <button id="resume-btn" class="primary">RESUME</button>
-      <button id="restart-btn" class="secondary">RESTART DRIVE</button>
-      <button id="menu-btn" class="secondary">MAIN MENU</button>
+      <div class="brand">AITZAZ <span>RACING 3D</span></div><h2>PAUSED</h2>
+      <div class="menu-actions"><button id="resume-btn" class="primary">RESUME</button><button id="restart-btn" class="secondary">RESTART</button><button id="menu-btn" class="secondary">MAIN MENU</button></div>
     </section>
-
-    <div id="hud" class="hidden">
-      <div class="hud-top">
-        <div class="hud-chip"><small>MODE</small><strong id="hud-mode">HIGHWAY</strong></div>
-        <div class="hud-chip"><small>DISTANCE</small><strong id="distance">0.00 KM</strong></div>
-        <button id="pause-btn" class="pause-button" aria-label="Pause">Ⅱ</button>
-      </div>
-      <div class="speed-panel">
-        <div class="speed-label">SPEED <span>KM/H</span></div>
-        <div class="speed-value"><span id="speed">000</span><small>km/h</small></div>
-        <div class="speed-track"><div id="speed-fill"></div></div>
-        <div class="gear-row"><span>GEAR <b id="gear">1</b></span><span>RPM <b id="rpm">950</b></span></div>
-      </div>
+    <section id="hud" class="hidden">
+      <div class="hud-top"><div class="hud-chip"><small>MODE</small><strong id="hud-mode">HIGHWAY</strong></div><div class="hud-chip"><small>DISTANCE</small><strong id="distance">0.00 KM</strong></div><button id="pause-btn" class="pause-button">Ⅱ</button></div>
+      <div class="speed-panel"><div class="speed-label">SPEED <span>KM/H</span></div><div class="speed-value"><span id="speed">000</span><small>km/h</small></div><div class="speed-track"><div id="speed-fill"></div></div><div class="gear-row"><span>GEAR <b id="gear">1</b></span><span>RPM <b id="rpm">950</b></span></div></div>
       <div class="drift-panel"><small>DRIFT SCORE</small><strong id="drift-score">0000</strong></div>
       <div class="nitro-panel"><small>NITRO</small><div class="nitro-track"><div id="nitro-fill"></div></div></div>
-      <div id="message" class="message">DRIVE SAFE • ENJOY THE ROAD</div>
-      <div id="touch-controls">
-        <div class="steer-group">
-          <button data-control="left" class="control-button steer">◀</button>
-          <button data-control="right" class="control-button steer">▶</button>
-        </div>
-        <div class="drive-group">
-          <button data-control="handbrake" class="control-button utility">DRIFT</button>
-          <button data-control="nitro" class="control-button utility nitro">N₂O</button>
-          <button data-control="brake" class="control-button brake">BRAKE</button>
-          <button data-control="accelerate" class="control-button accelerate">GO</button>
-        </div>
-      </div>
-    </div>
+      <div id="message" class="message">DRIVE SAFE · ENJOY THE ROAD</div>
+      <div id="touch-controls"><div class="steer-group"><button data-control="left" class="control-button">◀</button><button data-control="right" class="control-button">▶</button></div><div class="drive-group"><button data-control="handbrake" class="control-button utility">DRIFT</button><button data-control="nitro" class="control-button utility nitro">N₂O</button><button data-control="brake" class="control-button brake">BRAKE</button><button data-control="accelerate" class="control-button accelerate">GO</button></div></div>
+    </section>
     <div id="toast" class="toast hidden"></div>
-  </div>
+  </main>
   <script type="module" src="./main.js"></script>
-</body>
-</html>
+</body></html>
